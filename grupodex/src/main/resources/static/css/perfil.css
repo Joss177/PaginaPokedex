@@ -1,0 +1,95 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+    color: #333;
+}
+
+.content {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.profile-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.profile-image {
+    flex: 0 0 150px;
+    text-align: center;
+}
+
+.profile-image img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #ccc;
+}
+
+.profile-image input[type="file"] {
+    display: none;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-group label {
+    width: 130px;
+    font-weight: bold;
+}
+
+.info-value {
+    flex: 1;
+}
+
+.edit-input {
+    display: none;
+    flex: 1;
+    padding: 4px 6px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.edit-btn, .save-btn {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.edit-btn {
+    background: #3498db;
+    color: #fff;
+}
+
+.save-btn {
+    background: #2ecc71;
+    color: #fff;
+    display: none;
+}
+
+.form-message {
+    margin-top: 10px;
+    font-weight: bold;
+    min-height: 20px;
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil - ClaseDex</title>
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/settings.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/javascript/menu.js" defer></script>
+    <script src="/javascript/perfil.js" defer></script>
+</head>
+<body>
+
+<!-- Menú -->
+<div th:replace="menu :: sidebarFragment"></div>
+
+<main class="content">
+    <h1>Mi Perfil</h1>
+
+    <div class="profile-card">
+        <div class="profile-image">
+            <img id="profileImg" src="/images/fotoDesconocido.png" alt="Clase 3D" title="Click para cambiar imagen">
+            <input type="file" id="clase3DInput" accept="image/*" style="display:none;">
+        </div>
+
+        <div class="profile-info">
+            <!-- Nombre -->
+            <div class="info-group" data-field="nombre">
+                <label>Nombre</label>
+                <span class="info-value" id="nombreSpan">—</span>
+                <button class="edit-btn" data-field="nombre">Editar</button>
+                <input type="text" class="edit-input" name="nombre">
+                <button class="save-btn" data-field="nombre">Guardar</button>
+            </div>
+
+            <!-- Matrícula (no editable) -->
+            <div class="info-group" data-field="matricula">
+                <label>Matrícula</label>
+                <span class="info-value" id="matriculaSpan">—</span>
+            </div>
+
+            <!-- Contraseña -->
+            <div class="info-group" data-field="contrasena">
+                <label>Contraseña</label>
+                <span class="info-value">********</span>
+                <button class="edit-btn" data-field="contrasena">Editar</button>
+                <input type="password" class="edit-input" name="contrasena">
+                <button class="save-btn" data-field="contrasena">Guardar</button>
+            </div>
+
+            <!-- Altura -->
+            <div class="info-group" data-field="altura">
+                <label>Altura (m)</label>
+                <span class="info-value" id="alturaSpan">—</span>
+                <button class="edit-btn" data-field="altura">Editar</button>
+                <input type="number" step="0.01" class="edit-input" name="altura">
+                <button class="save-btn" data-field="altura">Guardar</button>
+            </div>
+
+            <!-- Peso -->
+            <div class="info-group" data-field="peso">
+                <label>Peso (kg)</label>
+                <span class="info-value" id="pesoSpan">—</span>
+                <button class="edit-btn" data-field="peso">Editar</button>
+                <input type="number" step="0.01" class="edit-input" name="peso">
+                <button class="save-btn" data-field="peso">Guardar</button>
+            </div>
+
+            <!-- Categoría -->
+            <div class="info-group" data-field="categoria">
+                <label>Categoría</label>
+                <span class="info-value" id="categoriaSpan">—</span>
+                <button class="edit-btn" data-field="categoria">Editar</button>
+                <input type="text" class="edit-input" name="categoria">
+                <button class="save-btn" data-field="categoria">Guardar</button>
+            </div>
+
+            <!-- Habilidad -->
+            <div class="info-group" data-field="habilidad">
+                <label>Habilidad Especial</label>
+                <span class="info-value" id="habilidadSpan">—</span>
+                <button class="edit-btn" data-field="habilidad">Editar</button>
+                <input type="text" class="edit-input" name="habilidad">
+                <button class="save-btn" data-field="habilidad">Guardar</button>
+            </div>
+
+            <!-- Tipo -->
+            <div class="info-group" data-field="tipo">
+                <label>Tipo</label>
+                <span class="info-value" id="tipoSpan">—</span>
+                <button class="edit-btn" data-field="tipo">Editar</button>
+                <select class="edit-input" name="tipo">
+                    <option value="">Selecciona un tipo</option>
+                    <option value="Normal">Normal</option>
+                    <option value="Fuego">Fuego</option>
+                    <option value="Agua">Agua</option>
+                    <option value="Eléctrico">Eléctrico</option>
+                    <option value="Planta">Planta</option>
+                    <option value="Hielo">Hielo</option>
+                    <option value="Lucha">Lucha</option>
+                    <option value="Veneno">Veneno</option>
+                    <option value="Tierra">Tierra</option>
+                    <option value="Volador">Volador</option>
+                    <option value="Psíquico">Psíquico</option>
+                    <option value="Bicho">Bicho</option>
+                    <option value="Roca">Roca</option>
+                    <option value="Fantasma">Fantasma</option>
+                    <option value="Dragón">Dragón</option>
+                    <option value="Siniestro">Siniestro</option>
+                    <option value="Acero">Acero</option>
+                    <option value="Hada">Hada</option>
+                </select>
+                <button class="save-btn" data-field="tipo">Guardar</button>
+            </div>
+
+            <!-- Debilidad -->
+            <div class="info-group" data-field="debilidad">
+                <label>Debilidad</label>
+                <span class="info-value" id="debilidadSpan">—</span>
+                <button class="edit-btn" data-field="debilidad">Editar</button>
+                <input type="text" class="edit-input" name="debilidad">
+                <button class="save-btn" data-field="debilidad">Guardar</button>
+            </div>
+
+            <!-- Frase meme -->
+            <div class="info-group" data-field="frase_meme">
+                <label>Frase Meme</label>
+                <span class="info-value" id="frase_memeSpan">—</span>
+                <button class="edit-btn" data-field="frase_meme">Editar</button>
+                <input type="text" class="edit-input" name="frase_meme">
+                <button class="save-btn" data-field="frase_meme">Guardar</button>
+            </div>
+
+            <div id="formMessage" class="form-message"></div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

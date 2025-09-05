@@ -1,0 +1,24 @@
+<!-- templates/menu.html -->
+<div th:fragment="sidebarFragment">
+    <button id="menu-toggle" class="menu-btn">☰</button>
+
+    <nav id="sidebar" class="sidebar">
+        <ul>
+            <li><a href="/home"><i data-lucide="home"></i><span>Home</span></a></li>
+            <li><a href="/perfil"><i data-lucide="user"></i><span>Perfil</span></a></li>
+            <li><a href="/settings"><i data-lucide="settings"></i><span>Settings</span></a></li>
+            <li><a href="/settings/logout"><i data-lucide="log-out"></i><span>Logout</span></a></li>
+            <li class="theme-switch-item">
+                <span id="theme-emoji">☀️</span>
+                <span class="switch-label">Aspecto</span>
+                <label class="switch">
+                    <input type="checkbox" id="modeSwitch">
+                    <span class="slider"></span>
+                </label>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="/javascript/menu.js" defer></script>

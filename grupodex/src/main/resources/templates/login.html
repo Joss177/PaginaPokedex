@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Login - ClaseDex</title>
+    <link rel="stylesheet" href="/css/background.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+<div class="container">
+    <img class="background" src="/images/background.jpg" alt="Fondo" />
+
+    <div class="form-box" id="form-box">
+        <!-- LOGIN -->
+        <form id="login-form" class="active">
+            <h2>Iniciar Sesión</h2>
+
+            <div class="input-group">
+                <input type="text" id="matricula" required>
+                <label>Matrícula</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" required>
+                <label>Contraseña</label>
+            </div>
+
+            <button type="submit" class="btn">Entrar</button>
+
+            <!-- Mensaje de error -->
+            <p id="login-error" class="error-message"></p>
+
+            <p class="switch">¿No tienes cuenta?
+                <a href="/register" id="show-register">Regístrate</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<script src="/javascript/background.js"></script>
+<script src="/javascript/login.js"></script>
+</body>
+</html>

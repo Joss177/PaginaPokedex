@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ClaseDex - Home</title>
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/javascript/home.js" defer></script>
+    <script src="/javascript/menu.js" defer></script>
+</head>
+<body>
+
+<!-- Menú lateral -->
+<div th:replace="menu :: sidebarFragment"></div>
+
+<main class="content">
+    <h1>ClaseDex</h1>
+
+    <!-- Contenedor de tarjetas -->
+    <div class="cards-container">
+        <div th:each="usuario : ${usuarios}" class="card"
+             th:data-nombre="${usuario.nombre}"
+             th:data-tipo="${usuario.tipo}"
+             th:data-inteligencia="${usuario.inteligencia}"
+             th:data-fuerza="${usuario.fuerza}"
+             th:data-velocidad="${usuario.velocidad}"
+             th:data-ataque="${usuario.ataque}"
+             th:data-altura="${usuario.altura}"
+             th:data-peso="${usuario.peso}"
+             th:data-categoria="${usuario.categoria}"
+             th:data-habilidad="${usuario.habilidad}"
+             th:data-debilidad="${usuario.debilidad}"
+             th:data-frase="${usuario.frase_meme}"
+             th:data-id="${usuario.id_usuario}"
+             th:data-imagen="${usuario.clase3D}">
+
+            <!-- HEADER -->
+            <div class="card-header">
+                <h2 th:text="${usuario.nombre}">Nombre</h2>
+                <div class="hp">HP <span th:text="(${usuario.fuerza} + ${usuario.inteligencia} + ${usuario.velocidad} + ${usuario.ataque}) / 4 * 10">100</span></div>
+            </div>
+            <div class="card-subheader">
+                <span th:text="${usuario.tipo}">Tipo</span> •
+                <span th:text="'Nivel ' + ${usuario.id_usuario}">Nivel</span>
+            </div>
+
+            <!-- Imagen central -->
+            <div class="card-image">
+                <img th:src="${usuario.clase3D != null} ? @{${usuario.clase3D}} : @{/images/fotoDesconocido.png}"
+                     th:alt="${usuario.nombre}">
+            </div>
+
+            <!-- Frase / habilidad -->
+            <div class="card-info">
+                <p class="ability-title" th:text="${usuario.habilidad}">Habilidad</p>
+                <p class="card-frase" th:text="${usuario.frase_meme}">Frase meme</p>
+            </div>
+
+            <!-- ATAQUES -->
+            <div class="attacks">
+                <div class="attacks">
+                    <div class="attack">
+                        <span class="energy">💪</span>
+                        <span th:text="'Fuerza'">Fuerza</span>
+                        <span class="damage" th:text="${usuario.fuerza * 10}">30</span>
+                    </div>
+                    <div class="attack">
+                        <span class="energy">🧠</span>
+                        <span th:text="'Inteligencia' ">Inteligencia</span>
+                        <span class="damage" th:text="${usuario.inteligencia * 10}">40</span>
+                    </div>
+                    <div class="attack">
+                        <span class="energy">⚡</span>
+                        <span th:text="'Velocidad'">Velocidad</span>
+                        <span class="damage" th:text="${usuario.velocidad * 10}">20</span>
+                    </div>
+                    <div class="attack">
+                        <span class="energy">⚔️</span>
+                        <span th:text="'Ataque: '">Ataque</span>
+                        <span class="damage" th:text="${usuario.ataque * 10}">50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="card-footer">
+                <div class="dex">
+                    ClaseDex # <span th:text="${usuario.id_usuario}">001</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- Modal con detalles -->
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <span id="closeModal" class="close">&times;</span>
+        <img id="modalImagen" src="/images/fotoDesconocido.png" alt="Foto usuario">
+
+        <h2 id="modalNombre">Nombre</h2>
+        <p id="modalTipo">Tipo</p>
+        <p id="modalFrase">Frase meme</p>
+
+        <div>
+            <p><strong>Categoría:</strong> <span id="modalCategoria"></span></p>
+            <p><strong>Altura:</strong> <span id="modalAltura"></span> m</p>
+            <p><strong>Peso:</strong> <span id="modalPeso"></span> kg</p>
+            <p><strong>Habilidad:</strong> <span id="modalHabilidad"></span></p>
+            <p><strong>Debilidad:</strong> <span id="modalDebilidad"></span></p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat"><span>💪</span><div class="stat-bar-container"><div id="modalFuerza" class="stat-bar"></div></div></div>
+            <div class="stat"><span>🧠</span><div class="stat-bar-container"><div id="modalInteligencia" class="stat-bar"></div></div></div>
+            <div class="stat"><span>⚡</span><div class="stat-bar-container"><div id="modalVelocidad" class="stat-bar"></div></div></div>
+            <div class="stat"><span>⚔️</span><div class="stat-bar-container"><div id="modalAtaque" class="stat-bar"></div></div></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

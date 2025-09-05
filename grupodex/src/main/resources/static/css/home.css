@@ -1,0 +1,396 @@
+/* ============================= */
+/*         ESTILOS BASE          */
+/* ============================= */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  color: black;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.dark {
+  background: #121212;
+  color: white;
+}
+
+/* ============================= */
+/*        SIDEBAR (MENÚ)         */
+/* ============================= */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -220px; /* Oculto por defecto */
+  width: 220px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.05); /* Claro */
+  backdrop-filter: blur(16px);
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 80px;
+  transition: left 0.3s ease, background 0.4s ease, color 0.4s ease;
+  z-index: 1000;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.content h1 {
+    text-align: center;
+}
+
+/* Links del menú */
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  font-size: 18px;
+  text-decoration: none;
+  color: black; /* Claro */
+  transition: background 0.3s, color 0.4s;
+}
+
+.sidebar a:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar en modo oscuro */
+body.dark .sidebar {
+  background: rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.dark .sidebar a {
+  color: white;
+}
+
+body.dark .sidebar a:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ============================= */
+/*         CONTENIDO HOME        */
+/* ============================= */
+.content {
+  margin-left: 0;
+  padding: 40px;
+  transition: margin-left 0.3s ease, color 0.4s ease, background 0.4s ease;
+  color: black;
+  background: white;
+}
+
+.sidebar.active ~ .content {
+  margin-left: 220px;
+}
+
+/* Modo nocturno para contenido */
+body.dark .content {
+  color: white;
+  background: #1c1c1d;
+}
+
+/* Títulos y párrafos */
+body.dark .content h1,
+body.dark .content p {
+  color: white;
+}
+
+/* Botones en modo nocturno */
+body.dark .content button {
+  background-color: #333;
+  color: white;
+  border: 1px solid #555;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================= */
+/*      SWITCH DE TEMAS          */
+/* ============================= */
+#theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 24px;
+  border: none;
+  background: none;
+}
+
+#theme-emoji {
+  transition: transform 0.4s ease;
+}
+
+body.dark #theme-emoji {
+  transform: rotate(360deg);
+}
+
+/* =============================
+*/ /* TARJETAS POKÉMON */ /*
+ ============================= */
+
+.card {
+  width: 6.3cm;
+  height:  9cm;
+  border-radius: 14px;
+  border: 3px solid #333;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.6);
+  font-family: 'Arial Rounded MT Bold', sans-serif;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+  font-size: 11px;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;             /* separación entre cartas */
+  justify-content: flex-start;
+  flex-direction: row;   /* aseguro que salgan en filas horizontales */
+}
+
+/* Header con nombre y HP */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: rgba(255,255,255,0.7);
+  border-bottom: 2px solid #333;
+  font-size: 1.2rem;
+}
+.card-header .hp {
+  color: red;
+  font-weight: bold;
+}
+
+/* Subheader (tipo + nivel) */
+.card-subheader {
+  font-size: 0.85rem;
+  font-weight: bold;
+  padding: 2px 12px;
+  background: rgba(0,0,0,0.1);
+}
+
+/* Imagen */
+.card-image {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 3.0cm;   /* ↓ más pequeña para dejar aire */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 2px solid #222;
+  border-radius: 6px;
+  background: #fefefe;
+}
+
+
+/* Info */
+.card-info {
+  padding: 6px 12px;
+}
+.ability-title {
+  font-weight: bold;
+  color: #222;
+}
+.card-frase {
+  font-size: .9rem;
+  font-style: italic;
+  color: #444;
+}
+
+/* Stats/Ataques */
+.attacks {
+  flex: 1;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.attack {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  border-top: 1px solid #ccc;
+  padding-top: 2px;
+}
+.attack .energy {
+  font-size: 12px;
+}
+.attack .damage {
+  font-weight: bold;
+  color: #d32f2f;
+}
+
+/* Footer */
+.card-footer {
+  display: flex;
+  justify-content: center;
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-top: 2px solid #333;
+  background: rgba(0,0,0,0.05);
+}
+
+/* ============================= */
+/* Colores dinámicos según tipo  */
+/* ============================= */
+.card[data-tipo="Normal"] { background: linear-gradient(#dcdcb4, #a8a77a); }
+.card[data-tipo="Fuego"] { background: linear-gradient(#f8d080, #f08030); }
+.card[data-tipo="Agua"] { background: linear-gradient(#a0c8ff, #6890f0); }
+.card[data-tipo="Eléctrico"] { background: linear-gradient(#fff48d, #ffd64f); }
+.card[data-tipo="Planta"] { background: linear-gradient(#c8f090, #78c850); }
+.card[data-tipo="Hielo"] { background: linear-gradient(#d0f8f8, #98d8d8); }
+.card[data-tipo="Lucha"] { background: linear-gradient(#f09080, #c03028); }
+.card[data-tipo="Veneno"] { background: linear-gradient(#c080c0, #a040a0); }
+.card[data-tipo="Tierra"] { background: linear-gradient(#f0e0a0, #e0c068); }
+.card[data-tipo="Volador"] { background: linear-gradient(#d0c0f8, #a890f0); }
+.card[data-tipo="Psíquico"] { background: linear-gradient(#f8a0c0, #f85888); }
+.card[data-tipo="Bicho"] { background: linear-gradient(#d8e878, #a8b820); }
+.card[data-tipo="Roca"] { background: linear-gradient(#e0d090, #b8a038); }
+.card[data-tipo="Fantasma"] { background: linear-gradient(#a090c0, #705898); }
+.card[data-tipo="Dragón"] { background: linear-gradient(#a080f8, #7038f8); }
+.card[data-tipo="Siniestro"] { background: linear-gradient(#a09080, #705848); }
+.card[data-tipo="Acero"] { background: linear-gradient(#d8d8e0, #b8b8d0); }
+.card[data-tipo="Hada"] { background: linear-gradient(#f8c0d8, #ee99ac); }
+
+
+
+
+/* ============================= */
+/*          MODAL ESTILO         */
+/* ============================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7); /* fondo oscuro semi-transparente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #fff5d1, #fddc5c); /* efecto dorado */
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 90%;
+    color: #333;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #222;
+}
+
+.modal-content img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid black;
+    margin-bottom: 15px;
+}
+
+/* Título */
+#modalNombre {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Frase del usuario */
+#modalFrase {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Stats con barras de poder */
+.stat {
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+    text-align: left;
+}
+
+.stat-name {
+    width: 100px;
+    font-weight: bold;
+}
+
+.stat-bar-container {
+    flex: 1;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 16px;
+    margin-left: 10px;
+}
+
+.stat-bar {
+    height: 100%;
+    width: 0%; /* se actualiza con JS */
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* Colores según el stat */
+#modalFuerza {
+    background-color: #FFD700; /* amarillo */
+}
+
+#modalInteligencia {
+    background-color: #800080; /* morado */
+}
+
+#modalVelocidad {
+    background-color: #1E90FF; /* azul */
+}
+
+#modalAtaque {
+    background-color: #FF69B4; /* rosa */
+}
+
+
+/* ============================= */
+/* Efecto de giro momentáneo     */
+/* ============================= */
+.card {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.flipping {
+    transform: rotateY(180deg);
+}

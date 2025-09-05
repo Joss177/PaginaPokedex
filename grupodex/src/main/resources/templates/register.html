@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Registrar Compañero - ClaseDex</title>
+    <link rel="stylesheet" href="/css/background.css">
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+<div class="container">
+    <img class="background" src="/images/background.jpg" alt="Fondo" />
+
+    <div class="form-box">
+        <h2>📖 Nuevo registro en la ClaseDex</h2>
+        <p class="subtitle">“Cada compañero es un héroe con su propia historia”</p>
+
+        <form id="registroForm">
+            <!-- SECCIÓN 1 -->
+            <div class="form-step active" id="step-1">
+                <h3 class="step-title">1) Datos del Usuario</h3>
+
+                <div class="input-group">
+                    <input type="text" name="nombre" required>
+                    <label>Nombre</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" name="matricula" maxlength="10" required>
+                    <label>Matrícula</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="contrasena" required>
+                    <label>Contraseña</label>
+                </div>
+
+                <div class="nav-row">
+                    <button type="button" class="btn btn-ghost" id="exitBtn">Salir</button>
+                    <button type="button" class="btn next-btn">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2 -->
+            <div class="form-step" id="step-2">
+                <h3 class="step-title">2) Datos del Compañero</h3>
+
+                <div class="row">
+                    <div class="input-group small">
+                        <input type="number" step="0.01" name="altura">
+                        <label>Altura (m)</label>
+                    </div>
+                    <div class="input-group small">
+                        <input type="number" step="0.01" name="peso">
+                        <label>Peso (kg)</label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" name="categoria">
+                    <label>Categoría (ej. “Legendario del salón”)</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" name="habilidad">
+                    <label>Habilidad Especial (ej. “Oído de Chisme”)</label>
+                </div>
+
+                <div class="row">
+                    <div class="input-group small">
+                        <select name="tipo" class="select-elementos">
+                            <option value="">Selecciona un tipo</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Fuego">Fuego</option>
+                            <option value="Agua">Agua</option>
+                            <option value="Eléctrico">Eléctrico</option>
+                            <option value="Planta">Planta</option>
+                            <option value="Hielo">Hielo</option>
+                            <option value="Lucha">Lucha</option>
+                            <option value="Veneno">Veneno</option>
+                            <option value="Tierra">Tierra</option>
+                            <option value="Volador">Volador</option>
+                            <option value="Psíquico">Psíquico</option>
+                            <option value="Bicho">Bicho</option>
+                            <option value="Roca">Roca</option>
+                            <option value="Fantasma">Fantasma</option>
+                            <option value="Dragón">Dragón</option>
+                            <option value="Siniestro">Siniestro</option>
+                            <option value="Acero">Acero</option>
+                            <option value="Hada">Hada</option>
+                        </select>
+                    </div>
+                    <div class="input-group small">
+                        <input type="text" name="debilidad">
+                        <label>Debilidad (ej. “Pánico al Pizarrón”)</label>
+                    </div>
+                </div>
+
+                <div class="nav-row">
+                    <button type="button" class="btn btn-ghost prev-btn">Anterior</button>
+                    <button type="button" class="btn next-btn">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3 -->
+            <div class="form-step" id="step-3">
+                <h3 class="step-title">3) Stats & Otros</h3>
+
+                <div class="stats">
+                    <label class="stat-emoji">💪
+                        <input type="range" class="stat-bar fuerza" name="fuerza" min="1" max="10" value="5">
+                        <span class="stat-value">5</span>
+                    </label>
+
+                    <label class="stat-emoji">🧠
+                        <input type="range" class="stat-bar inteligencia" name="inteligencia" min="1" max="10" value="5">
+                        <span class="stat-value">5</span>
+                    </label>
+
+                    <label class="stat-emoji">⚡
+                        <input type="range" class="stat-bar velocidad" name="velocidad" min="1" max="10" value="5">
+                        <span class="stat-value">5</span>
+                    </label>
+
+                    <label class="stat-emoji">⚔️
+                        <input type="range" class="stat-bar ataque" name="ataque" min="1" max="10" value="5">
+                        <span class="stat-value">5</span>
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" name="frase">
+                    <label>Frase Meme (firma legendaria)</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="file" accept="image/*" name="clase3D">
+                </div>
+
+                <div class="nav-row">
+                    <button type="button" class="btn btn-ghost prev-btn">Anterior</button>
+                    <button type="submit" class="btn">Registrar ClaseDex</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/javascript/background.js"></script>
+<script src="/javascript/register.js"></script>
+</body>
+</html>

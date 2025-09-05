@@ -1,0 +1,109 @@
+/* Contenedor del formulario */
+.form-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 350px;
+  padding: 2rem;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  background: rgba(30, 30, 60, 0.55);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  z-index: 3;
+  text-align: center;
+}
+
+.form-box h2 {
+  margin-bottom: 1.5rem;
+  color: #c5a3ff;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+/* Formularios alternados */
+form {
+  display: block;
+  animation: fadeIn 0.6s ease;
+}
+
+/* Inputs con label flotante */
+.input-group {
+  position: relative;
+  margin: 1.5rem 0;
+}
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-bottom: 2px solid #a070ff;
+  background: transparent;
+  outline: none;
+  color: #fff;
+  font-size: 1rem;
+}
+.input-group label {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  color: #aaa;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+  top: -8px;
+  font-size: 0.8rem;
+  color: #c5a3ff;
+}
+
+/* Botón */
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #6a00f4, #3b82f6);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(106, 0, 244, 0.6);
+}
+
+/* Switch link */
+.switch {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.switch a {
+  color: #c5a3ff;
+  text-decoration: none;
+}
+.switch a:hover {
+  text-decoration: underline;
+}
+
+/* Mensaje de error */
+.error-message {
+  margin-top: 1rem;
+  color: #ff7b7b;
+  font-size: 0.9rem;
+  font-weight: bold;
+  display: none;
+  background: rgba(255, 0, 0, 0.2);
+  padding: 8px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
